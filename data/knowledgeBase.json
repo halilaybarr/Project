@@ -1,0 +1,46 @@
+{
+  "articles": [
+    {
+      "id": 1,
+      "title": "How to reset your API key",
+      "url": "https://docs.example.com/api-keys/reset",
+      "tags": ["api", "key", "reset", "auth", "authentication"],
+      "summary": "Step-by-step guide to rotate or revoke an API key from the developer dashboard."
+    },
+    {
+      "id": 2,
+      "title": "Webhook delivery failures and retries",
+      "url": "https://docs.example.com/webhooks/failures",
+      "tags": ["webhook", "failure", "retry", "delivery", "event"],
+      "summary": "Explains retry logic, failure thresholds, and how to inspect delivery logs."
+    },
+    {
+      "id": 3,
+      "title": "Rate limiting – understanding 429 errors",
+      "url": "https://docs.example.com/rate-limits",
+      "tags": ["rate limit", "429", "throttle", "quota", "limit"],
+      "summary": "Covers rate-limit tiers, headers returned, and best practices to avoid hitting limits."
+    },
+    {
+      "id": 4,
+      "title": "OAuth 2.0 integration guide",
+      "url": "https://docs.example.com/auth/oauth2",
+      "tags": ["oauth", "auth", "token", "authorization", "login", "sso"],
+      "summary": "Full walkthrough of the authorization code flow, token refresh, and scopes."
+    },
+    {
+      "id": 5,
+      "title": "Billing and invoice FAQ",
+      "url": "https://docs.example.com/billing/faq",
+      "tags": [
+        "billing",
+        "invoice",
+        "payment",
+        "plan",
+        "subscription",
+        "charge"
+      ],
+      "summary": "Common questions about invoices, plan upgrades, downgrades, and failed payments."
+    }
+  ]
+}
