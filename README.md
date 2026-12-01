@@ -180,16 +180,16 @@ Returns up to 3 knowledge base articles matching the query keywords.
 
 ---
 
-## SE talking points
+## Architecture Decisions & Tradeoffs
 
-**"What did you build?"**
+### Core Workflow & Scope
 
-> An internal-style support dashboard that integrates a platform status API, a knowledge base search API, and a ticket management layer — designed to cut time-to-first-response by surfacing context the moment a ticket is created.
+Built as an internal-style support dashboard unifying a platform status API, a knowledge-base search API, and a ticket management layer — designed to cut time-to-first-response by surfacing live incident context and relevant docs the moment a ticket is opened.
 
-**"Why is the KB using a JSON file instead of a real search API?"**
+### Why Local JSON Before a Managed Search Provider
 
-> Intentionally. The route contract (`GET /api/kb?q=`) is the same whether the data comes from a flat file or Algolia. I seeded the JSON first so the frontend and routing logic could be built and tested without an API key dependency. Swapping in a real provider is a one-file change.
+The route contract (`GET /api/kb?q=`) stays identical whether backed by local JSON or Algolia/Typesense. Seeding local JSON first kept the frontend, proxy routing, and UX testable with zero external API key dependencies — swapping in a real search provider is an isolated single-file change in `routes/kb.js`.
 
-**"How would you scale this for a real team?"**
+### Scaling Path for Production Teams
 
-> Replace the in-memory ticket store with a database, add a job queue for async tasks like sending acknowledgement emails, and put a proper auth layer in front of it. The API surface doesn't change — the frontend stays the same.
+Replace the in-memory ticket store with PostgreSQL or MongoDB, move async side effects (like acknowledgement emails or Slack alerts) onto a job queue, and place SSO/RBAC auth in front of the Express router. The API surface and React client remain unchanged.
